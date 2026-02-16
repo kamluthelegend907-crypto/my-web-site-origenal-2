@@ -1,0 +1,7 @@
+{
+  "name": "SwiftWeb Studio",
+  "description": "Professional website development agency for restaurants and local businesses with a focus on high-converting designs and WhatsApp integration.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
