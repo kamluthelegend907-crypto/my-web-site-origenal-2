@@ -4,8 +4,17 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 
 const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const scrollToSection = (sectionId: string) => {
     setIsMenuOpen(false);
@@ -38,7 +47,8 @@ const Navbar: React.FC = () => {
 
 
   return (
-    <header className="sticky top-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/10 px-6 md:px-20 py-4">
+    <header className={`sticky top-0 z-50 transition-all duration-300 px-6 md:px-20 ${scrolled ? 'header-blur py-4' : 'bg-transparent border-b border-transparent py-6'
+      }`}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3 group">
           <div className="size-8 text-primary group-hover:scale-110 transition-transform">

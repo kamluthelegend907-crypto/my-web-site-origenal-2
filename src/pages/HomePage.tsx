@@ -11,11 +11,38 @@ const HomePage: React.FC = () => {
   const [localInsights, setLocalInsights] = useState<string | null>(null);
   const [nearbyPlaces, setNearbyPlaces] = useState<any[]>([]);
   const [findingPlaces, setFindingPlaces] = useState(false);
+  const [pricingInView, setPricingInView] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 1200);
     fetchFastInsights();
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (entry.target.id === 'pricing') {
+              setPricingInView(true);
+            }
+            entry.target.classList.add('is-visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const sections = document.querySelectorAll('.section-reveal');
+    sections.forEach((section) => observer.observe(section));
+
+    const pricingSection = document.getElementById('pricing');
+    if (pricingSection) {
+      observer.observe(pricingSection);
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   const fetchFastInsights = async () => {
@@ -84,10 +111,10 @@ const HomePage: React.FC = () => {
             <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest w-fit animate-pulse">
               <span className="material-symbols-outlined text-sm">verified</span> 3-5 Days Fast Delivery
             </div>
-            <h1 className="font-display text-white text-5xl md:text-7xl font-black leading-[1.1] tracking-tight">
+            <h1 className="font-display text-white text-5xl md:text-7xl font-black leading-[1.1] tracking-tight animate-fade-slide-up">
               Websites That Bring <span className="text-primary underline decoration-primary/20">Customers</span>, Not Just Visitors
             </h1>
-            <p className="text-lg text-white/70 leading-relaxed max-w-lg">
+            <p className="text-lg text-white/70 leading-relaxed max-w-lg animate-fade-slide-up delay-200">
               We help restaurants and local businesses get more orders through fast, professional websites and seamless WhatsApp integrations.
             </p>
 
@@ -103,10 +130,10 @@ const HomePage: React.FC = () => {
             )}
 
             <div className="flex flex-wrap gap-4">
-              <a href={`tel:${WHATSAPP_NUMBER}`} className="flex items-center gap-2 bg-primary text-background-dark h-14 px-8 rounded-xl font-bold text-lg hover:shadow-lg hover:brightness-110 transition-all">
+              <a href={`tel:${WHATSAPP_NUMBER}`} className="flex items-center gap-2 bg-primary text-background-dark h-14 px-8 rounded-xl font-bold text-lg hover:shadow-lg hover:brightness-110 transition-all animate-stagger-entry delay-300">
                 <span className="material-symbols-outlined">call</span> {WHATSAPP_NUMBER}
               </a>
-              <a href={WHATSAPP_LINK} className="flex items-center gap-3 bg-[#25D366] text-white h-14 px-8 rounded-xl font-bold text-lg shadow-[0_4px_14px_0_rgba(37,211,102,0.39)] hover:brightness-110 transition-all">
+              <a href={WHATSAPP_LINK} className="flex items-center gap-3 bg-[#25D366] text-white h-14 px-8 rounded-xl font-bold text-lg shadow-[0_4px_14px_0_rgba(37,211,102,0.39)] hover:brightness-110 transition-all animate-stagger-entry delay-500">
                 <span className="material-symbols-outlined">chat</span>
                 Chat on WhatsApp
               </a>
@@ -176,14 +203,14 @@ const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {isLoading
               ? [1, 2, 3].map(i => <PricingCardSkeleton key={i} />)
-              : PRICING_PLANS.map((plan, idx) => <PricingCard key={idx} plan={plan} />)
+              : PRICING_PLANS.map((plan, idx) => <PricingCard key={idx} plan={plan} idx={idx} inView={pricingInView} />)
             }
           </div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section className="py-24 max-w-7xl mx-auto px-6" id="services">
+      <section className="py-24 max-w-7xl mx-auto px-6 section-reveal" id="services">
         <div className="text-center mb-16">
           <h2 className="font-display text-4xl font-bold mb-4">Tailored Solutions for Local Growth</h2>
           <p className="text-white/60 max-w-2xl mx-auto">Everything you need to take your restaurant or business online today.</p>
@@ -199,7 +226,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Portfolio Section */}
-      <section className="py-24 max-w-7xl mx-auto px-6" id="portfolio">
+      <section className="py-24 max-w-7xl mx-auto px-6 section-reveal" id="portfolio">
         <div className="text-center mb-16">
           <span className="text-primary font-black tracking-[0.3em] uppercase text-xs mb-4 block">Case Studies</span>
           <h2 className="font-display text-4xl font-bold mb-4 text-white">Our Recent <span className="text-primary">Work</span></h2>
@@ -207,10 +234,10 @@ const HomePage: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {PORTFOLIO_ITEMS.map((item) => (
-            <div key={item.id} className="group bg-white/5 rounded-[2rem] p-6 border border-white/10 hover:border-primary/50 transition-all duration-500 shadow-2xl">
+            <div key={item.id} className="group bg-white/5 rounded-[2rem] p-6 border border-white/10 hover:border-primary/50 transition-all duration-500 shadow-2xl portfolio-card">
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-black border border-white/5 mb-8">
                 <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-110"
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 portfolio-image"
                   style={{ backgroundImage: `url('${item.imageUrl}')` }}
                 />
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/0 transition-colors duration-500"></div>
@@ -374,8 +401,8 @@ const TrustItem = ({ icon, text }: { icon: string; text: string }) => (
   </div>
 );
 const ServiceCard = ({ icon, title, description }: { icon: string; title: string; description: string }) => (
-  <div className="bg-card-dark p-10 rounded-2xl border border-white/5 hover:border-primary/50 hover:bg-white/5 transition-all group">
-    <div className="size-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-background-dark transition-all duration-300">
+  <div className="bg-card-dark p-10 rounded-2xl border border-white/5 hover:border-primary/50 hover:bg-white/5 transition-all group service-card">
+    <div className="size-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8 group-hover:bg-primary group-hover:text-background-dark transition-all duration-300 service-icon">
       <span className="material-symbols-outlined text-4xl">{icon}</span>
     </div>
     <h3 className="text-2xl font-bold mb-4">{title}</h3>
@@ -405,26 +432,43 @@ const ValuePoint = ({ icon, title, text }: { icon: string; title: string; text: 
 const FormInput = ({ label, type = "text", placeholder, required = false }: any) => (
   <div>
     <label className="block text-sm font-bold text-white/70 mb-2 uppercase tracking-widest">{label}</label>
-    <input type={type} required={required} className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:ring-2 focus:ring-primary outline-none" placeholder={placeholder} />
+    <input type={type} required={required} className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:ring-2 focus:ring-primary outline-none form-input-focus" placeholder={placeholder} />
   </div>
 );
-const PricingCard = ({ plan }: any) => (
-  <div className={`p-10 rounded-[2.5rem] border flex flex-col relative transition-all hover:scale-[1.02] ${plan.isPopular ? 'bg-white/10 border-primary border-2 scale-105 shadow-2xl z-10' : 'bg-white/5 border-white/10'}`}>
-    {plan.isPopular && <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-background-dark px-6 py-1.5 rounded-full text-xs font-black tracking-widest uppercase">Popular</div>}
-    <h3 className="text-lg font-bold mb-2 uppercase tracking-widest text-white/70">{plan.name}</h3>
-    <p className="text-5xl font-black mb-10 text-white">{plan.price}</p>
-    <ul className="space-y-5 mb-10 flex-1">
-      {plan.features.map((f: string, i: number) => (
-        <li key={i} className="flex items-center gap-4 text-sm font-medium text-white/80">
-          <span className="material-symbols-outlined text-primary text-xl">check_circle</span> {f}
-        </li>
-      ))}
-    </ul>
-    <button className={`w-full py-5 rounded-2xl font-black uppercase tracking-widest transition-all ${plan.isPopular ? 'bg-primary text-background-dark' : 'border-2 border-primary text-primary hover:bg-primary hover:text-background-dark'}`}>
-      Choose {plan.name}
-    </button>
-  </div>
-);
+const PricingCard = ({ plan, idx, inView }: any) => {
+  // Staggered animation classes: middle card (idx 1) enters first
+  const getAnimationClass = () => {
+    if (!inView) return '';
+    if (idx === 1) return 'card-enter'; // Middle card (popular) - no delay
+    if (idx === 0) return 'card-enter-delay-1'; // Left card - slight delay
+    return 'card-enter-delay-2'; // Right card - more delay
+  };
+
+  return (
+    <div className={`p-10 rounded-[2.5rem] border flex flex-col relative transition-all ${plan.isPopular
+      ? 'bg-white/10 border-primary border-2 z-10 premium-card-glow premium-idle-pulse page-load-focus hover:scale-[1.07] hover:shadow-[0_0_40px_rgba(245,162,61,0.5)] shadow-[0_8px_30px_rgba(245,162,61,0.25)]'
+      : 'bg-white/5 border-white/10 hover:scale-[1.02] shadow-lg'
+      } ${getAnimationClass()}`}>
+      {plan.isPopular && <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-background-dark px-6 py-1.5 rounded-full text-xs font-black tracking-widest uppercase">Popular</div>}
+      <h3 className="text-lg font-bold mb-2 uppercase tracking-widest text-white/70">{plan.name}</h3>
+      <p className="text-5xl font-black mb-10 text-white">{plan.price}</p>
+      <ul className="space-y-5 mb-10 flex-1">
+        {plan.features.map((f: string, i: number) => (
+          <li
+            key={i}
+            className={`flex items-center gap-4 text-sm font-medium text-white/80 ${inView ? 'feature-item' : 'opacity-0'}`}
+            style={{ animationDelay: `${0.4 + i * 0.1}s` }}
+          >
+            <span className="material-symbols-outlined text-primary text-xl">check_circle</span> {f}
+          </li>
+        ))}
+      </ul>
+      <button className={`w-full py-5 rounded-2xl font-black uppercase tracking-widest transition-all ${plan.isPopular ? 'bg-primary text-background-dark' : 'border-2 border-primary text-primary hover:bg-primary hover:text-background-dark'}`}>
+        Choose {plan.name}
+      </button>
+    </div>
+  );
+};
 const PricingCardSkeleton = () => <div className="bg-white/5 border border-white/10 rounded-[2.5rem] p-10 h-[500px] animate-pulse"></div>;
 
 export default HomePage;

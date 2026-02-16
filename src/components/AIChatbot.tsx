@@ -27,7 +27,7 @@ const AIChatbot: React.FC = () => {
       const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
       // Determine if query is complex enough for thinking mode
       const isComplex = userMessage.length > 50 || userMessage.toLowerCase().includes('plan') || userMessage.toLowerCase().includes('code');
-      
+
       const response = await ai.models.generateContent({
         model: 'gemini-3-pro-preview',
         contents: userMessage,
@@ -62,7 +62,7 @@ const AIChatbot: React.FC = () => {
               <span className="material-symbols-outlined">close</span>
             </button>
           </div>
-          
+
           <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 bg-background-dark/50">
             {messages.length === 0 && (
               <div className="text-center py-10">
@@ -72,9 +72,8 @@ const AIChatbot: React.FC = () => {
             )}
             {messages.map((m, i) => (
               <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`max-w-[80%] p-3 rounded-2xl text-sm ${
-                  m.role === 'user' ? 'bg-primary text-background-dark font-medium' : 'bg-white/10 text-white border border-white/5'
-                }`}>
+                <div className={`max-w-[80%] p-3 rounded-2xl text-sm ${m.role === 'user' ? 'bg-primary text-background-dark font-medium' : 'bg-white/10 text-white border border-white/5'
+                  }`}>
                   {m.content}
                 </div>
               </div>
@@ -107,11 +106,11 @@ const AIChatbot: React.FC = () => {
           </div>
         </div>
       ) : (
-        <button 
+        <button
           onClick={() => setIsOpen(true)}
-          className="bg-primary text-background-dark size-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all animate-bounce-slow"
+          className="bg-primary text-background-dark size-12 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all animate-bounce-slow"
         >
-          <span className="material-symbols-outlined text-3xl">auto_awesome</span>
+          <span className="material-symbols-outlined text-2xl">auto_awesome</span>
         </button>
       )}
     </div>

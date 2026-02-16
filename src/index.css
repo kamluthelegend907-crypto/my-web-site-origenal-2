@@ -31,10 +31,349 @@ body {
 
 /* Animations */
 @keyframes bounce-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .animate-bounce-slow {
   animation: bounce-slow 3s infinite ease-in-out;
+}
+
+/* Premium Pricing Card Animations */
+@keyframes premium-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(245, 162, 61, 0.3),
+      0 0 40px rgba(245, 162, 61, 0.15),
+      0 0 60px rgba(245, 162, 61, 0.1);
+    border-color: rgba(245, 162, 61, 0.8);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(245, 162, 61, 0.4),
+      0 0 60px rgba(245, 162, 61, 0.2),
+      0 0 80px rgba(245, 162, 61, 0.15);
+    border-color: rgba(245, 162, 61, 1);
+  }
+}
+
+@keyframes idle-pulse {
+
+  0%,
+  100% {
+    transform: scale(1.05);
+  }
+
+  5% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes mobile-brightness-pulse {
+
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.05);
+  }
+}
+
+.premium-card-glow {
+  animation: premium-glow 4.5s ease-in-out infinite;
+}
+
+.premium-idle-pulse {
+  animation: idle-pulse 6s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+  .premium-card-glow {
+    animation: premium-glow 4.5s ease-in-out infinite, mobile-brightness-pulse 5s ease-in-out infinite;
+  }
+
+  .premium-idle-pulse {
+    animation: idle-pulse 6s ease-in-out infinite;
+  }
+}
+
+/* Auto Focus Animations */
+@keyframes page-load-focus {
+  0% {
+    transform: scale(1.05);
+  }
+
+  50% {
+    transform: scale(1.07);
+  }
+
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes badge-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-load-focus {
+  animation: page-load-focus 0.8s ease-in-out 1.2s;
+}
+
+.badge-fade-in {
+  animation: badge-fade-in 0.6s ease-out 1.5s forwards;
+  opacity: 0;
+}
+
+.card-enter {
+  animation: card-slide-up 0.6s ease-out forwards;
+}
+
+.card-enter-delay-1 {
+  animation: card-slide-up 0.6s ease-out 0.15s forwards;
+  opacity: 0;
+}
+
+.card-enter-delay-2 {
+  animation: card-slide-up 0.6s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+/* WhatsApp Button Animations */
+@keyframes whatsapp-breathe {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes whatsapp-first-visit-bounce {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  25% {
+    transform: scale(1.1);
+  }
+
+  50% {
+    transform: scale(0.95);
+  }
+
+  75% {
+    transform: scale(1.05);
+  }
+}
+
+.whatsapp-btn {
+  animation: whatsapp-breathe 5.5s ease-in-out infinite;
+  transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+}
+
+.whatsapp-first-visit {
+  animation: whatsapp-breathe 5.5s ease-in-out infinite,
+    whatsapp-first-visit-bounce 0.5s ease-out 3s;
+}
+
+.whatsapp-btn:hover {
+  transform: translateY(-3px) scale(1);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4),
+    0 0 20px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-btn:active {
+  transform: scale(0.95);
+  transition: transform 0.18s ease-out;
+}
+
+@media (max-width: 1024px) {
+  .whatsapp-btn:active {
+    transform: scale(0.95);
+  }
+
+  .whatsapp-btn:hover {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+  }
+}
+
+/* --- Premium SaaS Animations --- */
+
+/* Hero Animations */
+@keyframes fade-slide-up {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fade-slide-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+/* Staggered Entry */
+@keyframes fade-in-scale {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-stagger-entry {
+  animation: fade-in-scale 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+/* Service Card Hover */
+.service-card {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.3);
+}
+
+.service-icon {
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.service-card:hover .service-icon {
+  transform: scale(1.15) rotate(5deg);
+}
+
+/* Portfolio Hover */
+.portfolio-card {
+  overflow: hidden;
+}
+
+.portfolio-image {
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portfolio-card:hover .portfolio-image {
+  transform: scale(1.05);
+}
+
+/* Form Focus */
+.form-input-focus {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.form-input-focus:focus {
+  border-color: rgba(245, 162, 61, 0.5);
+  box-shadow: 0 0 0 4px rgba(245, 162, 61, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Section Reveal */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.section-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sticky Header Blur */
+.header-blur {
+  backdrop-filter: blur(12px);
+  background-color: rgba(10, 10, 10, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+/* Mobile Tap Feedback */
+@media (max-width: 768px) {
+
+  .service-card:active,
+  .portfolio-card:active {
+    transform: scale(0.98);
+  }
+
+  .service-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .portfolio-card:active .portfolio-image {
+    transform: scale(1);
+  }
+}
+
+/* Feature List Micro Fade */
+.feature-item {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fade-slide-up 0.5s ease-out forwards;
 }

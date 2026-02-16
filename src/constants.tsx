@@ -30,44 +30,51 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
 
 export const PRICING_PLANS: PricingPlan[] = [
   {
-    name: 'Starter',
+    name: '₹5000 – Starter',
     price: '₹5,000',
     features: [
-      '1 page website (Home + Menu)',
+      '1-page professional website (Home + Menu scroll)',
+      'Mobile responsive design',
+      'Fast loading layout',
+      'Clean restaurant theme design',
       'Google Map embed',
-      'Mobile responsive',
-      'Basic contact form',
+      'Opening hours section',
+      'About restaurant section',
+      'Menu highlights section (top dishes)',
+      'Photo gallery (5–8 images)',
+      'Address + contact info section',
       '7 days support',
       '2 free revisions'
-    ],
-    note: 'Note: No SEO, No booking, No unlimited revisions'
+    ]
   },
   {
-    name: 'Growth ⭐',
+    name: ' ₹8000 – Growth',
     price: '₹8,000',
     isPopular: true,
     features: [
-      '2–4 pages website',
-      'Proper menu with images',
+      'Everything in ₹5000 plan',
+      '2–3 pages website',
+      'Proper menu section with images',
       'WhatsApp + Call button',
       'Table booking form',
       'Basic SEO setup',
-      'Google Business optimization',
+      'Google Business profile optimization',
       '1 month support',
       '4 free revisions'
     ]
   },
   {
-    name: 'Pro',
+    name: ' ₹15000 – Pro Plan',
     price: '₹15,000',
     features: [
+      'Everything in ₹5000 + ₹8000 plans',
       'Online ordering system',
-      'Razorpay integration',
+      'Razorpay / payment integration',
       'Speed optimization',
-      'On-page SEO advanced',
-      'Social media integration',
+      'Advanced on-page SEO',
+      'Social media link integration',
       'Review section',
-      'In-built AI chat support',
+      'Built-in AI chat support',
       '3 months support',
       '5 revisions'
     ]
